@@ -1,5 +1,4 @@
-import { Twitter, Linkedin, Github, Mail } from "lucide-react";
-import codoraLogo from "@/assets/codora-logo.png";
+import codoraLogoDark from "@/assets/dark-logo.png";
 
 const Footer = () => {
   const scrollToSection = (sectionId: string) => {
@@ -17,9 +16,9 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
               <img 
-                src={codoraLogo} 
+                src={codoraLogoDark}
                 alt="Codora AI Logo" 
-                className="w-10 h-10 object-contain"
+                className="w-10 h-10 object-contain transition-all duration-300"
               />
               <span className="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">
                 Codora AI
@@ -28,20 +27,6 @@ const Footer = () => {
             <p className="text-muted-foreground">
               Building the future with intelligent agents that transform businesses worldwide.
             </p>
-            {/* <div className="flex space-x-4">
-              <div className="w-10 h-10 rounded-lg glass flex items-center justify-center hover:border-primary/50 transition-colors cursor-pointer border border-primary/20">
-                <Twitter className="w-5 h-5 text-primary" />
-              </div>
-              <div className="w-10 h-10 rounded-lg glass flex items-center justify-center hover:border-primary/50 transition-colors cursor-pointer border border-primary/20">
-                <Linkedin className="w-5 h-5 text-primary" />
-              </div>
-              <div className="w-10 h-10 rounded-lg glass flex items-center justify-center hover:border-primary/50 transition-colors cursor-pointer border border-primary/20">
-                <Github className="w-5 h-5 text-primary" />
-              </div>
-              <div className="w-10 h-10 rounded-lg glass flex items-center justify-center hover:border-primary/50 transition-colors cursor-pointer border border-primary/20">
-                <Mail className="w-5 h-5 text-primary" />
-              </div>
-            </div> */}
           </div>
 
           {/* Services */}

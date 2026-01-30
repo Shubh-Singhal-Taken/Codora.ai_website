@@ -15,7 +15,6 @@ const ContactSection = () => {
     message: "",
   });
 
-  // OTP verification states
   const [otpGenerated, setOtpGenerated] = useState(false);
   const [otp, setOtp] = useState("");
   const [generatedOtp, setGeneratedOtp] = useState("");
@@ -25,17 +24,14 @@ const ContactSection = () => {
   const [otpError, setOtpError] = useState("");
   const [emailError, setEmailError] = useState("");
 
-  // Additional fields states (shown when OTP section is visible)
   const [companyEmailError, setCompanyEmailError] = useState("");
   const [phoneNumberError, setPhoneNumberError] = useState("");
 
-  // Email validation
   const validateEmail = (email: string): boolean => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
   };
 
-  // Phone validation
   const validatePhone = (phone: string): boolean => {
     const phoneRegex = /^[0-9]{10,15}$/;
     return phoneRegex.test(phone.replace(/\s+/g, ""));
@@ -45,7 +41,6 @@ const ContactSection = () => {
     const { name, value } = e.target;
     setForm({ ...form, [name]: value });
 
-    // Clear errors when user types
     if (name === "email") {
       setEmailError("");
     } else if (name === "companyEmail") {
@@ -55,7 +50,6 @@ const ContactSection = () => {
     }
   };
 
-  // Generate OTP (mock)
   const handleGenerateOtp = async () => {
     if (!form.email.trim()) {
       setEmailError("Please enter your email address");
@@ -71,21 +65,14 @@ const ContactSection = () => {
     setIsGeneratingOtp(true);
     setOtpError("");
 
-    // Simulate API call delay
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
-    // Generate mock OTP (6 digits)
     const mockOtp = Math.floor(100000 + Math.random() * 900000).toString();
     setGeneratedOtp(mockOtp);
     setOtpGenerated(true);
     setIsGeneratingOtp(false);
-
-    // In a real app, this would be sent to the backend
-    // For demo purposes, we'll log it to console
-    console.log("Mock OTP generated:", mockOtp);
   };
 
-  // Verify OTP (mock)
   const handleVerifyOtp = async () => {
     if (!otp.trim()) {
       setOtpError("Please enter the OTP");
@@ -100,10 +87,8 @@ const ContactSection = () => {
     setIsVerifyingOtp(true);
     setOtpError("");
 
-    // Simulate API call delay
     await new Promise((resolve) => setTimeout(resolve, 1000));
 
-    // Mock validation - check if OTP matches
     if (otp === generatedOtp) {
       setOtpVerified(true);
       setOtpError("");
@@ -117,13 +102,11 @@ const ContactSection = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Validate OTP verification
     if (!otpVerified) {
       setOtpError("Please verify your email with OTP first");
       return;
     }
 
-    // Validate company email if OTP section is shown
     if (otpGenerated) {
       if (!form.companyEmail.trim()) {
         setCompanyEmailError("Company email is required");
@@ -135,7 +118,6 @@ const ContactSection = () => {
       }
     }
 
-    // Validate phone number if OTP section is shown
     if (otpGenerated) {
       if (!form.phoneNumber.trim()) {
         setPhoneNumberError("Mobile number is required");
@@ -167,7 +149,6 @@ const ContactSection = () => {
           company: "",
           message: "",
         });
-        // Reset OTP states
         setOtpGenerated(false);
         setOtp("");
         setGeneratedOtp("");
@@ -180,7 +161,6 @@ const ContactSection = () => {
         alert("Failed to send message.");
       }
     } catch (err) {
-      console.error(err);
       alert("Error sending message.");
     }
   };
@@ -188,7 +168,6 @@ const ContactSection = () => {
   return (
     <section className="py-24 px-6">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
         <div className="text-center mb-20 animate-slide-up">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Get In <span className="bg-gradient-primary bg-clip-text text-transparent">Touch</span>

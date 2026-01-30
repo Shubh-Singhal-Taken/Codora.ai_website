@@ -1,4 +1,4 @@
-import { Bot, MessageSquare, BarChart3, Shield, Workflow, Brain } from "lucide-react";
+import { MessageSquare, BarChart3, Workflow } from "lucide-react";
 
 const ServicesSection = () => {
   const services = [
@@ -19,25 +19,7 @@ const ServicesSection = () => {
       title: "SmaranAI – Voice Calendar Assistant",
       description: "SmaranAI is like having your own personal secretary, available 24/7. It helps you stay on top of your schedule with voice-powered commands, context-aware event creation, and proactive reminders—making productivity effortless.",
       features: ["Voice Commands", "Smart Scheduling", "Cross-Platform Sync", "Context Awareness","Proactive Alerts","Multi-Language Support"]
-    },
-    // {
-    //   icon: Shield,
-    //   title: "SafarSaathi – Automated Itinerary Planner",
-    //   description: "SafarSaathi is your AI-powered travel buddy that designs seamless itineraries tailored to your budget, preferences, and travel style. From solo trips to group vacations, it takes away the stress of planning so you can focus on enjoying your journey.",
-    //   features: ["Personalized Itineraries", "Smart Route Optimization", "Local Recommendations", "Integrated Maps","Collaborative Planning","Booking Integration"]
-    // },
-    // {
-    //   icon: Brain,
-    //   title: "Pokémon Data Resource",
-    //   description: "The Pokémon Data Resource acts as a comprehensive encyclopedia, giving developers and AI models structured access to Pokémon information. From base stats to evolution chains, it ensures that all essential game data is available for both learning and simulation purposes.",
-    //   features: ["Typing System", "Abilities & Effects", "Moves Database", "Evolution Chains","Sprites & Visual Data"]
-    // },
-    // {
-    //   icon: Bot,
-    //   title: "Custom AI Solutions",
-    //   description: "Bespoke AI agents tailored to your specific industry needs and business requirements.",
-    //   features: ["Industry Expertise", "Custom Training", "API Integration", "Scalable Architecture"]
-    // }
+    }
   ];
 
   return (
@@ -67,8 +49,6 @@ const ServicesSection = () => {
                 }`}
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                {/* Featured badge removed as requested */}
-              {/* Icon */}
               <div className="mb-6">
                 <div className="w-14 h-14 rounded-xl bg-gradient-primary flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                   <service.icon className="w-7 h-7 text-white" />
@@ -96,14 +76,12 @@ const ServicesSection = () => {
                 </div>
               </div>
 
-              {/* Hover Effect */}
               <div className="absolute inset-0 rounded-2xl bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity duration-300" />
               </div>
             );
           })}
         </div>
 
-        {/* CTA Section */}
         <div className="mt-20 text-center">
           <div className="glass rounded-2xl p-8 md:p-12 glow-border">
             <h3 className="text-2xl md:text-3xl font-semibold mb-4">
@@ -112,12 +90,12 @@ const ServicesSection = () => {
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
               Get started with a free consultation and discover how our AI agents can transform your business operations.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="hero-button px-8 py-3 rounded-lg font-semibold">
-                Start Free Consultation
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <button className="btn-primary-cta">
+                Start Free Consultation →
               </button>
-              <button className="glass px-8 py-3 rounded-lg font-medium text-primary border-primary/20 hover:border-primary/50 transition-all">
-                View Case Studies
+              <button className="btn-secondary-cta">
+                Contact Us
               </button>
             </div>
           </div>

@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import codoraLogo from "@/assets/codora-logo.png";
+import { useNavigate, useLocation } from "react-router-dom";
+import codoraLogo from "@/assets/dark-logo.png";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,52 +20,63 @@ const Navigation = () => {
   }, []);
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsOpen(false);
+    // If we're not on the home page, navigate there first
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100);
+    } else {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
     }
+    setIsOpen(false);
   };
 
   return (
     <nav
-      className={`fixed top-3 left-3 right-3 z-50 transition-all duration-500 ease-out ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out navbar-glass ${
         isScrolled
-          ? "glass backdrop-blur-xl border border-primary/20 shadow-2xl rounded-xl animate-slide-down"
-          : "glass backdrop-blur-md border border-primary/10 shadow-lg rounded-xl animate-fade-in"
+          ? "navbar-scrolled backdrop-blur-xl border-b border-primary/20 shadow-2xl animate-slide-down"
+          : "backdrop-blur-md border-b border-primary/10 shadow-lg animate-fade-in"
       }`}
     >
       <div className="max-w-6xl mx-auto px-4">
-        <div className="flex items-center justify-between h-12">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div
             className="flex items-center space-x-2 cursor-pointer group"
-            onClick={() => scrollToSection("hero")}
+            onClick={() => navigate('/')}
           >
             <img
               src={codoraLogo}
               alt="Codora AI Logo"
-              className="w-12 h-12 object-contain transition-transform duration-300 group-hover:scale-110"
+              className="w-12 h-12 object-contain transition-transform duration-300 group-hover:scale-110 mix-blend-screen bg-transparent"
+
             />
-            <span className="text-lg font-bold bg-gradient-primary bg-clip-text text-transparent transition-all duration-300 group-hover:tracking-wide">
+            <span className="text-lg font-bold bg-gradient-primary bg-clip-text text-transparent transition-all duration-300 group-hover:tracking-wide drop-shadow-sm">
               Codora AI
             </span>
           </div>
 
-          {/* ✅ Desktop Nav */}
           <div className="hidden md:flex items-center space-x-6">
             {[
-              { label: "About", id: "about" },
-              { label: "Services", id: "services" },
-              { label: "Products", id: "products" },
-              { label: "Reviews", id: "testimonials" },
-              { label: "Team", id: "team" },
-              { label: "Contact", id: "contact" },
+              { label: "About", id: "about", type: "scroll" },
+              { label: "Services", id: "services", type: "scroll" },
+              { label: "Products", id: "products", type: "scroll" },
+              { label: "Reviews", id: "testimonials", type: "scroll" },
+              { label: "Team", id: "team", type: "scroll" },
+              { label: "Contact", id: "contact", type: "scroll" },
             ].map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="relative text-foreground hover:text-primary font-medium text-sm transition-all duration-300 group"
+                className="relative text-foreground/90 hover:text-primary font-medium text-sm transition-all duration-300 group drop-shadow-sm"
               >
                 {item.label}
                 <span className="absolute left-0 -bottom-1 h-0.5 w-0 bg-gradient-to-r from-blue-500 to-cyan-500 transition-all duration-300 group-hover:w-full"></span>
@@ -73,7 +87,7 @@ const Navigation = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden w-8 h-8 rounded-lg glass flex items-center justify-center border border-primary/20 transition-all duration-300 hover:scale-110 hover:border-primary/40"
+            className="md:hidden w-8 h-8 rounded-lg navbar-mobile-btn flex items-center justify-center border border-primary/20 transition-all duration-300 hover:scale-110 hover:border-primary/40"
           >
             <div className="relative w-5 h-5">
               <span
@@ -95,17 +109,16 @@ const Navigation = () => {
           </button>
         </div>
 
-        {/* ✅ Mobile Menu */}
         {isOpen && (
           <div className="md:hidden py-3 mt-2 border-t border-primary/10 animate-slide-down">
             <div className="flex flex-col space-y-3 px-4">
               {[
-                { label: "About", id: "about" },
-                { label: "Services", id: "services" },
-                { label: "Products", id: "products" },
-                { label: "Reviews", id: "testimonials" },
-                { label: "Team", id: "team" },
-                { label: "Contact", id: "contact" },
+                { label: "About", id: "about", type: "scroll" },
+                { label: "Services", id: "services", type: "scroll" },
+                { label: "Products", id: "products", type: "scroll" },
+                { label: "Reviews", id: "testimonials", type: "scroll" },
+                { label: "Team", id: "team", type: "scroll" },
+                { label: "Contact", id: "contact", type: "scroll" },
               ].map((item) => (
                 <button
                   key={item.id}
