@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Star, Quote, Users, Building2, Lightbulb } from "lucide-react";
+import { Star, Quote } from "lucide-react";
+import { AgentsGraph, UptimeGraph, SupportGraph } from "./StatsGraphs";
 
 const TestimonialsSection = () => {
   const testimonials = [
@@ -14,7 +15,6 @@ const TestimonialsSection = () => {
       rating: 5,
       content: "Codora AI has revolutionized our development workflow. We've reduced our project delivery time by 40% and our team's productivity has skyrocketed. The AI agents handle repetitive tasks seamlessly, allowing our developers to focus on creative problem-solving.",
       highlight: "40% faster delivery",
-      // companySize: "200+ employees"
     },
     {
       id: 2,
@@ -26,7 +26,6 @@ const TestimonialsSection = () => {
       rating: 5,
       content: "The automation capabilities are incredible. Our customer service response time improved by 60%, and we've eliminated manual data entry errors completely. Codora's AI agents work 24/7, providing consistent service quality.",
       highlight: "60% faster response time",
-      // companySize: "500+ employees"
     },
     {
       id: 3,
@@ -38,50 +37,7 @@ const TestimonialsSection = () => {
       rating: 5,
       content: "Codora AI has transformed our research processes. The intelligent data analysis and pattern recognition capabilities have accelerated our research timeline by months. It's like having a brilliant AI research assistant working around the clock.",
       highlight: "Months of research saved",
-      // companySize: "150+ employees"
     },
-    // {
-    //   id: 4,
-    //   name: "James Thompson",
-    //   role: "Digital Marketing Director",
-    //   company: "Creative Solutions Agency",
-    //   industry: "Marketing & Advertising",
-    //   avatar: "JT",
-    //   rating: 5,
-    //   content: "Our campaign performance has improved dramatically since implementing Codora AI. The agents optimize our ad spending in real-time and generate insights we never could have discovered manually. ROI increased by 85%!",
-    //   highlight: "85% ROI increase",
-    //   // companySize: "50+ employees"
-    // },
-    // {
-    //   id: 5,
-    //   name: "Lisa Park",
-    //   role: "Chief Financial Officer",
-    //   company: "FinanceFirst Solutions",
-    //   industry: "Financial Services",
-    //   avatar: "LP",
-    //   rating: 5,
-    //   content: "The accuracy and speed of financial analysis with Codora AI is outstanding. We've reduced reporting time from days to hours while improving accuracy. The compliance monitoring features give us complete peace of mind.",
-    //   highlight: "Days to hours reporting",
-    //   // companySize: "300+ employees"
-    // },
-    // {
-    //   id: 6,
-    //   name: "David Kim",
-    //   role: "Head of Customer Success",
-    //   company: "RetailMax Solutions",
-    //   industry: "E-commerce & Retail",
-    //   avatar: "DK",
-    //   rating: 5,
-    //   content: "Customer satisfaction scores increased by 45% after deploying Codora's AI agents. The personalized customer interactions and proactive support have transformed our customer experience completely.",
-    //   highlight: "45% satisfaction increase",
-    //   // companySize: "400+ employees"
-    // }
-  ];
-
-  const stats = [
-    { number: "10+", label: "Happy Customers", icon: Users },
-    { number: "91.9%", label: "Uptime Guarantee", icon: Building2 },
-    { number: "20+", label: "Tasks Automated", icon: Lightbulb },
   ];
 
   const getIndustryColor = (industry: string) => {
@@ -98,7 +54,6 @@ const TestimonialsSection = () => {
 
   return (
     <section className="py-24 bg-gradient-to-br from-muted/30 via-background to-muted/20 relative overflow-hidden">
-      {/* Background Elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute top-20 left-10 w-3 h-3 bg-primary/10 rounded-full animate-pulse" />
         <div className="absolute top-40 right-20 w-2 h-2 bg-secondary/10 rounded-full animate-pulse delay-1000" />
@@ -107,7 +62,6 @@ const TestimonialsSection = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 glass px-6 py-3 rounded-full text-sm font-medium border border-primary/20 mb-6">
             <Quote className="w-4 h-4 text-secondary" />
@@ -128,26 +82,18 @@ const TestimonialsSection = () => {
           </p>
         </div>
 
-        {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          {stats.map((stat, index) => {
-            const IconComponent = stat.icon;
-            return (
-              <div 
-                key={index} 
-                className="text-center glass p-6 rounded-2xl border border-primary/10 hover:border-primary/20 transition-all duration-300"
-              >
-                <div className="w-12 h-12 mx-auto mb-4 bg-gradient-primary rounded-xl flex items-center justify-center">
-                  <IconComponent className="w-6 h-6 text-white" />
-                </div>
-                <div className="text-3xl font-bold text-foreground mb-2">{stat.number}</div>
-                <div className="text-muted-foreground font-medium">{stat.label}</div>
-              </div>
-            );
-          })}
+          <div className="glass p-6 rounded-2xl border border-primary/10 hover:border-primary/20 transition-all duration-300 bg-card/30 backdrop-blur-md h-64 flex flex-col items-center justify-center">
+            <AgentsGraph />
+          </div>
+          <div className="glass p-6 rounded-2xl border border-primary/10 hover:border-primary/20 transition-all duration-300 bg-card/30 backdrop-blur-md h-64 flex flex-col items-center justify-center">
+            <UptimeGraph />
+          </div>
+          <div className="glass p-6 rounded-2xl border border-primary/10 hover:border-primary/20 transition-all duration-300 bg-card/30 backdrop-blur-md h-64 flex flex-col items-center justify-center">
+            <SupportGraph />
+          </div>
         </div>
 
-        {/* Testimonials Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {testimonials.map((testimonial, index) => (
             <Card 
@@ -156,14 +102,12 @@ const TestimonialsSection = () => {
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <CardContent className="p-6">
-                {/* Rating */}
                 <div className="flex items-center gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
                   ))}
                 </div>
 
-                {/* Quote */}
                 <div className="relative mb-6">
                   <Quote className="absolute -top-2 -left-2 w-6 h-6 text-primary/20" />
                   <p className="text-muted-foreground leading-relaxed pl-4">
@@ -171,14 +115,12 @@ const TestimonialsSection = () => {
                   </p>
                 </div>
 
-                {/* Highlight */}
                 <div className="mb-6">
                   <Badge className="bg-primary/10 text-primary border-primary/20 font-semibold">
                     {testimonial.highlight}
                   </Badge>
                 </div>
 
-                {/* Author Info */}
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center text-white font-semibold text-sm">
                     {testimonial.avatar}
@@ -200,9 +142,6 @@ const TestimonialsSection = () => {
                       >
                         {testimonial.industry}
                       </Badge>
-                      <Badge variant="outline" className="text-xs">
-                        {/* {testimonial.companySize} */}
-                      </Badge>
                     </div>
                   </div>
                 </div>
@@ -211,7 +150,6 @@ const TestimonialsSection = () => {
           ))}
         </div>
 
-        {/* Bottom CTA */}
         <div className="text-center mt-16">
           <div className="glass p-8 rounded-2xl border border-primary/20 max-w-4xl mx-auto">
             <h3 className="text-2xl font-bold text-foreground mb-4">
