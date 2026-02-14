@@ -1,115 +1,66 @@
-import codoraLogoDark from "@/assets/dark-logo.png";
+import codoraLogo from "@/assets/dark-logo.png";
 
 const Footer = () => {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   return (
-    <footer className="bg-card/30 border-t border-border/50 py-16">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand Section with uploaded logo */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-3">
-              <img 
-                src={codoraLogoDark}
-                alt="Codora AI Logo" 
-                className="w-10 h-10 object-contain transition-all duration-300"
-              />
-              <span className="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent">
-                Codora AI
-              </span>
-            </div>
-            <p className="text-muted-foreground">
-              Building the future with intelligent agents that transform businesses worldwide.
-            </p>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h4 className="text-lg font-semibold text-foreground mb-4">Services</h4>
-            <div className="space-y-2">
-              <p className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                Customer Support Agents
-              </p>
-              <p className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                Workflow Automation
-              </p>
-              <p className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                Analytics Agents
-              </p>
-              <p className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                Security Monitoring
-              </p>
-              <p className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                Custom Solutions
+    <footer className="px-6 pb-10 pt-16">
+      <div className="mx-auto max-w-7xl">
+        <div className="glass rounded-3xl p-8 md:p-10">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
+            <div>
+              <div className="flex items-center gap-3">
+                <img src={codoraLogo} alt="Codora AI logo" className="h-11 w-11 object-contain" />
+                <div>
+                  <p className="font-display text-xl font-semibold text-foreground">Codora AI</p>
+                  <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground">Agent Engineering Studio</p>
+                </div>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                We design and deploy production-ready AI agents that improve throughput, accuracy, and decision speed.
               </p>
             </div>
-          </div>
 
-          {/* Company */}
-          <div>
-            <h4 className="text-lg font-semibold text-foreground mb-4">Company</h4>
-            <div className="space-y-2">
-              <button 
-                onClick={() => scrollToSection('about')}
-                className="block text-left text-muted-foreground hover:text-primary transition-colors"
-              >
-                About Us
-              </button>
-              <p className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                Careers
-              </p>
-              <p className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                Blog
-              </p>
-              <p className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                Case Studies
-              </p>
-              <button 
-                onClick={() => scrollToSection('contact')}
-                className="block text-left text-muted-foreground hover:text-primary transition-colors"
-              >
-                Contact
-              </button>
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Products</h4>
+              <div className="mt-4 space-y-2 text-sm text-muted-foreground">
+                <p>AutoDash</p>
+                <p>HackEval</p>
+                <p>SmaranAI</p>
+                <p>Custom AI systems</p>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Navigation</h4>
+              <div className="mt-4 space-y-2 text-sm">
+                <button className="block text-muted-foreground hover:text-foreground" onClick={() => scrollToSection("about")}>About</button>
+                <button className="block text-muted-foreground hover:text-foreground" onClick={() => scrollToSection("services")}>Products</button>
+                <button className="block text-muted-foreground hover:text-foreground" onClick={() => scrollToSection("testimonials")}>Outcomes</button>
+                <button className="block text-muted-foreground hover:text-foreground" onClick={() => scrollToSection("contact")}>Contact</button>
+              </div>
+            </div>
+
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Contact</h4>
+              <div className="mt-4 space-y-2 text-sm text-muted-foreground">
+                <p>codora.ai@gmail.com</p>
+                <p>+91 9984845854</p>
+                <p>Vrindapuram, Mathura</p>
+                <p>Uttar Pradesh, India</p>
+              </div>
             </div>
           </div>
 
-          {/* Resources */}
-          <div>
-            <h4 className="text-lg font-semibold text-foreground mb-4">Resources</h4>
-            <div className="space-y-2">
-              <p className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                Documentation
-              </p>
-              <p className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                API Reference
-              </p>
-              <p className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                Support Center
-              </p>
-              <p className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                Privacy Policy
-              </p>
-              <p className="text-muted-foreground hover:text-primary transition-colors cursor-pointer">
-                Terms of Service
-              </p>
-            </div>
+          <div className="mt-8 border-t border-border/60 pt-5 text-xs text-muted-foreground md:flex md:items-center md:justify-between">
+            <p>© 2026 Codora AI. All rights reserved.</p>
+            <p className="mt-2 md:mt-0">Built for outcome-focused AI delivery.</p>
           </div>
-        </div>
-
-        {/* Bottom Section */}
-        <div className="border-t border-border mt-12 pt-8 flex flex-col md:flex-row items-center justify-between">
-          <p className="text-muted-foreground text-sm">
-            Â© 2025 Codora AI. All rights reserved.
-          </p>
-          <p className="text-muted-foreground text-sm mt-4 md:mt-0">
-            Powered by cutting-edge artificial intelligence
-          </p>
         </div>
       </div>
     </footer>

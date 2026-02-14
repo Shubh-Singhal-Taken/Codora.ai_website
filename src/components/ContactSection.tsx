@@ -166,22 +166,22 @@ const ContactSection = () => {
   };
 
   return (
-    <section className="py-24 px-6">
+    <section className="px-6 py-24">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-20 animate-slide-up">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Get In <span className="bg-gradient-primary bg-clip-text text-transparent">Touch</span>
+            Build with <span className="bg-gradient-hero bg-clip-text text-transparent">Codora AI</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Ready to transform your business with AI? Let's discuss how our intelligent agents can solve your unique challenges.
+            Share your workflow challenge and we will map the highest-impact AI automation path first.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           {/* Contact Form */}
           <div className="space-y-8 animate-slide-up">
-            <div className="rounded-2xl p-8 border border-border bg-background shadow-md relative z-10">
-              <h3 className="text-2xl font-semibold mb-6 text-foreground">Send us a message</h3>
+            <div className="glass rounded-2xl p-8 relative z-10">
+              <h3 className="text-2xl font-semibold mb-6 text-foreground">Start your AI project brief</h3>
 
               <form className="space-y-6" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -226,7 +226,7 @@ const ContactSection = () => {
                     </p>
                   )}
                   {otpVerified && (
-                    <div className="flex items-center gap-2 text-sm text-green-600 dark:text-green-400 mt-2">
+                    <div className="flex items-center gap-2 text-sm text-emerald-400 mt-2">
                       <CheckCircle2 className="w-4 h-4" />
                       <span>Email verified successfully</span>
                     </div>
@@ -390,7 +390,7 @@ const ContactSection = () => {
             </div>
           </div>
 
-          {/* Contact Info (unchanged) */}
+            {/* Contact Info */}
           <div className="space-y-8 animate-slide-up" style={{ animationDelay: "200ms" }}>
             <div className="space-y-6">
               <div className="service-card rounded-xl p-6 group">
@@ -434,7 +434,7 @@ const ContactSection = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl p-8 border border-border bg-background shadow-md">
+            <div className="glass rounded-2xl p-8">
               <h4 className="text-xl font-semibold text-foreground mb-4">Why Choose Codora AI?</h4>
               <div className="space-y-3">
                 <div className="flex items-center text-sm"><div className="w-2 h-2 rounded-full bg-secondary mr-3" /><span className="text-muted-foreground">Free initial consultation</span></div>

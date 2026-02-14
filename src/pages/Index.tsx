@@ -4,7 +4,7 @@ import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import ProductsSection from "@/components/ProductsSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
-import Team from "@/components/Team"; // ✅ Already imported
+import Team from "@/components/Team";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 

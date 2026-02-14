@@ -1,107 +1,85 @@
-import { Brain, Zap, Shield, Infinity } from "lucide-react";
-import ParallaxBanner from "./ui/ParallaxBanner";
-import { AgentsGraph, UptimeGraph, SupportGraph } from "./StatsGraphs";
-import img2 from "@/assets/img2.jpeg";
+import { Brain, Infinity, Shield, Zap } from "lucide-react";
+import { AgentsGraph, SupportGraph, UptimeGraph } from "./StatsGraphs";
+
+const features = [
+  {
+    icon: Brain,
+    title: "Context-Aware Reasoning",
+    description: "Agents process business context, constraints, and priorities instead of simple prompt chains.",
+  },
+  {
+    icon: Zap,
+    title: "Rapid Delivery Cycles",
+    description: "Focused sprint execution from scope definition to production activation.",
+  },
+  {
+    icon: Shield,
+    title: "Reliability + Governance",
+    description: "Security-conscious architecture with human oversight built into core flows.",
+  },
+  {
+    icon: Infinity,
+    title: "Scale With Confidence",
+    description: "Designed for progression from a single use case to organization-wide automation.",
+  },
+];
 
 const AboutSection = () => {
-  const features = [
-    {
-      icon: Brain,
-      title: "Advanced Intelligence",
-      description: "Our AI agents leverage cutting-edge machine learning and neural networks to deliver human-like decision making."
-    },
-    {
-      icon: Zap,
-      title: "Lightning Fast",
-      description: "Deploy and scale AI solutions instantly with our optimized infrastructure and real-time processing capabilities."
-    },
-    {
-      icon: Shield,
-      title: "Enterprise Security",
-      description: "Bank-grade security protocols ensure your data and AI agents operate with complete privacy and protection."
-    },
-    {
-      icon: Infinity,
-      title: "Infinite Scalability",
-      description: "From startups to Fortune 500 companies, our AI agents scale seamlessly with your business growth."
-    }
-  ];
-
   return (
-    <section className="bg-background overflow-hidden">
-      {/* Header */}
-      <div className="pt-24 pb-12 px-6">
-        <div className="max-w-7xl mx-auto text-center animate-slide-up">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            About <span className="bg-gradient-primary bg-clip-text text-transparent">Codora AI</span>
+    <section className="px-6 py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-primary">About Codora</p>
+          <h2 className="mt-3 text-4xl font-bold text-foreground md:text-5xl">
+            Built for teams running
+            <span className="block bg-gradient-hero bg-clip-text text-transparent">high-stakes workflows</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            We're pioneering the future of artificial intelligence by creating intelligent agents
-            that don't just automate tasks—they think, learn, and evolve with your business.
+          <p className="mt-5 text-lg text-muted-foreground">
+            We merge practical AI engineering with product thinking to create systems that teams can adopt and trust.
           </p>
         </div>
-      </div>
 
-      {/* Parallax Banner */}
-      <ParallaxBanner 
-        imageSrc={img2} 
-        alt="About Codora AI" 
-        height="h-[600px]"
-        speed={-0.3}
-        overlayOpacity={0.3}
-      >
-        <div className="w-full max-w-4xl mx-auto px-4 animate-slide-up">
-          <div className="backdrop-blur-md bg-black/55 p-8 md:p-12 rounded-2xl shadow-2xl border border-white/10 transform transition-all hover:scale-[1.01] duration-500">
-            <h3 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight drop-shadow-sm">
-              Our Mission
-            </h3>
-            <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-light tracking-wide">
-              At Codora.ai, our mission is to deliver expert-built AI agents and tools that automate complex tasks, streamline decision-making, and scale effortlessly — starting with our intelligent hackathon evaluation platform. We bridge deep AI expertise with agile freelance execution to make powerful, production-ready AI accessible to all.
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+          <article className="service-card p-7 md:p-9">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-secondary">Our mission</p>
+            <h3 className="font-display mt-2 text-3xl font-semibold text-foreground">Make expert-grade AI deployment practical</h3>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              Codora helps organizations translate ambition into reliable AI operations. We focus on measurable execution,
+              strict quality loops, and smooth integration into existing decision systems.
             </p>
-          </div>
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="glass rounded-xl px-4 py-3 text-sm font-medium text-foreground">Agent strategy</div>
+              <div className="glass rounded-xl px-4 py-3 text-sm font-medium text-foreground">Workflow integration</div>
+              <div className="glass rounded-xl px-4 py-3 text-sm font-medium text-foreground">Outcome tracking</div>
+            </div>
+          </article>
+
+          <aside className="glass rounded-2xl p-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-secondary">Engagement profile</p>
+            <ul className="mt-4 space-y-3">
+              <li className="service-card px-4 py-3 text-sm text-muted-foreground">Senior engineers with direct delivery ownership</li>
+              <li className="service-card px-4 py-3 text-sm text-muted-foreground">Fast iteration with production reliability standards</li>
+              <li className="service-card px-4 py-3 text-sm text-muted-foreground">Clear handoff and long-term support options</li>
+            </ul>
+          </aside>
         </div>
-      </ParallaxBanner>
 
-      <div className="py-24 px-6">
-        <div className="max-w-7xl mx-auto">
-          {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => (
-              <div
-                key={feature.title}
-                className="service-card rounded-xl p-6 text-center group"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="mb-6 flex justify-center">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-primary flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                    <feature.icon className="w-8 h-8 text-white" />
-                  </div>
-                </div>
-                <h4 className="text-xl font-semibold mb-4 text-foreground">
-                  {feature.title}
-                </h4>
-                <p className="text-muted-foreground leading-relaxed">
-                  {feature.description}
-                </p>
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {features.map((feature) => (
+            <article key={feature.title} className="service-card p-6">
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary">
+                <feature.icon className="h-5 w-5" />
               </div>
-            ))}
-          </div>
+              <h4 className="font-display text-lg font-semibold text-foreground">{feature.title}</h4>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
+            </article>
+          ))}
+        </div>
 
-          {/* Stats */}
-          <div className="mt-24 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="glass p-6 rounded-2xl border border-primary/10 hover:border-primary/20 transition-all duration-300 bg-card/30 backdrop-blur-md h-64 flex flex-col items-center justify-center relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <AgentsGraph />
-            </div>
-            <div className="glass p-6 rounded-2xl border border-primary/10 hover:border-primary/20 transition-all duration-300 bg-card/30 backdrop-blur-md h-64 flex flex-col items-center justify-center relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <UptimeGraph />
-            </div>
-            <div className="glass p-6 rounded-2xl border border-primary/10 hover:border-primary/20 transition-all duration-300 bg-card/30 backdrop-blur-md h-64 flex flex-col items-center justify-center relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <SupportGraph />
-            </div>
-          </div>
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="glass h-64 rounded-2xl p-6"><AgentsGraph /></div>
+          <div className="glass h-64 rounded-2xl p-6"><UptimeGraph /></div>
+          <div className="glass h-64 rounded-2xl p-6"><SupportGraph /></div>
         </div>
       </div>
     </section>

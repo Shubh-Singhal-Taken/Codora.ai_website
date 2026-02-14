@@ -1,59 +1,89 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Rocket } from "lucide-react";
+import { ArrowRight, Code2, Handshake, Rocket, Workflow } from "lucide-react";
+
+const steps = [
+  {
+    icon: Handshake,
+    title: "01. Discovery + Architecture",
+    description:
+      "We map process bottlenecks, data constraints, and the exact decision points your agents should handle.",
+  },
+  {
+    icon: Code2,
+    title: "02. Build + Validation",
+    description:
+      "Codora engineers implement, benchmark, and harden the agent behavior against clear acceptance criteria.",
+  },
+  {
+    icon: Workflow,
+    title: "03. Rollout + Optimization",
+    description:
+      "Deployment into your stack with telemetry, quality monitoring, and ongoing iteration support.",
+  },
+];
+
+const principles = [
+  "Human-in-the-loop safeguards",
+  "Security-first integrations",
+  "Traceable agent decisions",
+  "ROI-aligned rollout milestones",
+  "Fast feedback iteration loops",
+  "Operational handover readiness",
+];
 
 const ProductsSection = () => {
   return (
-    <section className="py-24 bg-gradient-to-br from-background via-muted/30 to-background relative overflow-hidden">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 left-10 w-3 h-3 bg-primary/20 rounded-full animate-pulse" />
-        <div className="absolute top-40 right-20 w-2 h-2 bg-secondary/20 rounded-full animate-pulse delay-1000" />
-        <div className="absolute bottom-32 left-1/4 w-2.5 h-2.5 bg-accent/20 rounded-full animate-pulse delay-500" />
-        <div className="absolute bottom-20 right-1/3 w-3 h-3 bg-primary/20 rounded-full animate-pulse delay-1500" />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 glass px-6 py-3 rounded-full text-sm font-medium border border-primary/20 mb-6">
-            <Rocket className="w-4 h-4 text-secondary" />
-            <span className="text-primary">Our Products</span>
+    <section className="px-6 py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="glass inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            <Rocket className="h-4 w-4" />
+            Delivery model
           </div>
-          
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="bg-gradient-primary bg-clip-text text-transparent">
-              Powerful AI Solutions
-            </span>
-            <br />
-            <span className="text-foreground">for Every Need</span>
+          <h2 className="mt-4 text-4xl font-bold text-foreground md:text-5xl">
+            From prototype to production
+            <span className="block bg-gradient-hero bg-clip-text text-transparent">without getting stuck in pilot mode</span>
           </h2>
-          
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            Discover our comprehensive suite of AI-powered products designed to transform 
-            your business operations and accelerate your digital transformation journey.
+          <p className="mt-4 text-lg text-muted-foreground">
+            Our engagement model balances startup speed with enterprise-level reliability.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        </div>
-
-        <div className="text-center mt-16">
-          <div className="glass p-8 rounded-2xl border border-primary/20 max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-foreground mb-4">
-              Ready to Transform Your Business?
-            </h3>
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              Join thousands of companies already using Codora AI to automate workflows, 
-              enhance productivity, and drive innovation. Start your journey today.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="glow" size="lg" className="group">
-                Start Free Trial
-                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-              <Button variant="outline" size="lg">
-                Schedule Demo
-              </Button>
-            </div>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+          <div className="space-y-4">
+            {steps.map((step) => (
+              <article key={step.title} className="service-card p-6">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+                    <step.icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-xl font-semibold text-foreground">{step.title}</h3>
+                    <p className="mt-2 text-muted-foreground">{step.description}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
+
+          <aside className="glass rounded-2xl p-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-secondary">Execution principles</p>
+            <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
+              {principles.map((item) => (
+                <li key={item} className="service-card px-4 py-3 text-sm text-muted-foreground">{item}</li>
+              ))}
+            </ul>
+
+            <Button
+              variant="hero"
+              size="lg"
+              className="mt-6 w-full"
+              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+            >
+              Discuss your use case
+              <ArrowRight className="h-5 w-5" />
+            </Button>
+          </aside>
         </div>
       </div>
     </section>

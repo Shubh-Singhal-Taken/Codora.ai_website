@@ -1,18 +1,24 @@
+import { motion, useReducedMotion } from "framer-motion";
 
-import { useState } from "react";
+interface TeamMember {
+  name: string;
+  role: string;
+  description: string;
+  image: string;
+}
 
 const teamData = {
   mentors: [
     {
       name: "Preshit Desai",
       role: "Mentor",
-      description: "Strategic advisor with 15+ years in tech leadership and business development.",
+      description: "Strategic advisor with 15+ years in leadership and business growth.",
       image: "/team/preshit.jpg",
     },
     {
-      name: "Anushka Shukla", 
+      name: "Anushka Shukla",
       role: "Mentor",
-      description: "Innovation catalyst specializing in AI strategy and product development.",
+      description: "Innovation catalyst focused on AI strategy and product direction.",
       image: "/team/anushka.jpg",
     },
   ],
@@ -20,273 +26,112 @@ const teamData = {
     {
       name: "Rishabh Tripathi",
       role: "CEO",
-      description: "Visionary leader driving AI innovation and strategic growth initiatives.",
+      description: "Leads company strategy and execution across product and partnerships.",
       image: "/team/rishabh.jpg",
     },
     {
       name: "Sanskrati Agarwal",
-      role: "CFO", 
-      description: "Financial strategist ensuring sustainable growth and operational excellence.",
+      role: "CFO",
+      description: "Drives financial planning and long-term operational sustainability.",
       image: "/team/sanskrati.jpg",
     },
-    {
-      name: "Anoop Kumar",
-      role: "CTO",
-      description: "Technology architect leading cutting-edge AI development and infrastructure.",
-      image: "/placeholder.svg",
-    },
   ],
-  teams: {
-    ai: [
-      {
-        name: "Om Lashkar",
-        role: "AI Head",
-        description: "Leading AI research and development with expertise in machine learning.",
-        image: "/team/om.jpg",
-      },
-      {
-        name: "Sanskar Khandelwal",
-        role: "Intern",
-        description: "Passionate AI researcher contributing to innovative solutions.",
-        image: "/placeholder.svg",
-      },
-    ],
-    frontend: [
-      {
-        name: "Kishlay Kumar",
-        role: "Frontend Developer",
-        description: "Creating intuitive user experiences with modern web technologies.",
-        image: "/placeholder.svg",
-      },
-      {
-        name: "Abhishek Yadav", 
-        role: "Frontend Developer",
-        description: "Crafting responsive interfaces with attention to detail and performance.",
-        image: "/placeholder.svg",
-      },
-      {
-        name: "Ayush Shukla",
-        role: "Frontend Developer", 
-        description: "Building dynamic web applications with cutting-edge frameworks.",
-        image: "/placeholder.svg",
-      },
-    ],
-    backend: [
-      {
-        name: "Krishna Mittal",
-        role: "Backend Head",
-        description: "Architecting scalable systems and leading backend development initiatives.",
-        image: "/placeholder.svg",
-      },
-      {
-        name: "Akshat Goel",
-        role: "Backend Developer",
-        description: "Building robust APIs and database solutions for enterprise applications.",
-        image: "/placeholder.svg",
-      },
-    ],
-    devops: [
-      {
-        name: "Parv Agarwal",
-        role: "Head",
-        description: "Leading infrastructure automation and deployment optimization strategies.",
-        image: "/placeholder.svg",
-      },
-      {
-        name: "Pranav Jain",
-        role: "DevOps Engineer",
-        description: "Ensuring seamless CI/CD pipelines and cloud infrastructure management.",
-        image: "/placeholder.svg",
-      },
-    ],
-    marketing: [
-      {
-        name: "Kajal Kukereja",
-        role: "Head",
-        description: "Driving brand growth and strategic marketing initiatives across channels.",
-        image: "/placeholder.svg",
-      },
-      {
-        name: "Rudraks Pandey",
-        role: "Marketing Specialist",
-        description: "Creating compelling campaigns and managing digital marketing strategies.",
-        image: "/placeholder.svg",
-      },
-    ],
-  },
 };
 
-const PremiumTeamCard = ({ member, index, variant = "default" }: { member: any; index: number; variant?: "mentor" | "leadership" | "default" }) => {
-  const [isFlipped, setIsFlipped] = useState(false);
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((part) => part.charAt(0))
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
-  return (
-    <div
-      className={`team-card-container ${variant === "mentor" ? "team-card-mentor" : variant === "leadership" ? "team-card-leadership" : ""}`}
-      onMouseEnter={() => setIsFlipped(true)}
-      onMouseLeave={() => setIsFlipped(false)}
-      style={{ animationDelay: `${index * 100}ms` }}
-    >
-      <div className={`team-card-inner ${isFlipped ? 'team-card-flipped' : ''}`}>
-        {/* Front Side - Full Image Card */}
-        <div 
-          className="team-card-face team-card-front team-card-full-image"
-          style={{
-            backgroundImage: `url(${member.image})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat'
-          }}
-        >
-          {/* Dark gradient overlay for text readability */}
-          <div className="team-card-image-overlay"></div>
-          
-          {/* Name positioned at bottom */}
-          <div className="team-card-name-overlay">
-            {member.name}
-          </div>
-        </div>
+const MemberImage = ({ member }: { member: TeamMember }) => {
+  if (member.image === "/placeholder.svg") {
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-gradient-primary text-5xl font-bold text-primary-foreground/85">
+        {initials(member.name)}
+      </div>
+    );
+  }
 
-        {/* Back Side - Information */}
-        <div className="team-card-face team-card-back">
-          <div className="team-card-back-content">
-            <div className="team-card-back-name">
-              {member.name}
-            </div>
-            <div className="team-card-role">
-              {member.role}
-            </div>
-            <div className="team-card-description">
-              {member.description}
-            </div>
-          </div>
+  return <img src={member.image} alt={member.name} className="h-full w-full object-cover" loading="lazy" />;
+};
+
+const MemberCard = ({ member, reduceMotion }: { member: TeamMember; reduceMotion: boolean }) => (
+  <motion.article
+    whileHover={reduceMotion ? undefined : { y: -5, scale: 1.008 }}
+    transition={{ type: "spring", stiffness: 260, damping: 22, mass: 0.7 }}
+    className="team-profile-card group relative min-h-[238px] overflow-hidden rounded-[1.5rem] border border-border/70 bg-card/45 shadow-[16px_16px_30px_hsl(226_34%_5%_/_0.5),-6px_-6px_16px_hsl(213_38%_92%_/_0.04)]"
+  >
+    <div className="team-card-ambient absolute inset-0 opacity-70 [background:radial-gradient(circle_at_12%_20%,hsl(var(--primary)/0.2),transparent_44%),radial-gradient(circle_at_90%_90%,hsl(var(--secondary)/0.18),transparent_40%)]" />
+    <div className="team-card-sheen" aria-hidden />
+    <div className="relative flex h-full flex-col sm:flex-row">
+      <div className="team-card-media relative h-44 shrink-0 overflow-hidden sm:h-auto sm:w-[42%]">
+        <MemberImage member={member} />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:via-transparent sm:to-background/25" />
+      </div>
+
+      <div className="team-info-panel relative z-10 -mt-8 mx-3 mb-3 rounded-[1.25rem] border border-border/80 bg-[linear-gradient(152deg,hsl(223_28%_16%_/_0.95),hsl(225_24%_12%_/_0.95))] p-4 shadow-[10px_10px_24px_hsl(226_34%_5%_/_0.54),inset_1px_1px_0_hsl(0_0%_100%_/_0.05)] backdrop-blur sm:m-4 sm:-ml-10 sm:mt-4 sm:flex-1 sm:p-5">
+        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-secondary/90">
+          {member.role === "Mentor" ? "Mentor" : "Leadership"}
+        </p>
+        <h4 className="mt-1.5 font-display text-[1.7rem] font-bold leading-tight text-foreground">{member.name}</h4>
+        <p className="mt-1 text-sm font-medium text-primary">{member.role}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{member.description}</p>
+        <div className="mt-4 h-px w-full bg-gradient-to-r from-primary/50 via-secondary/30 to-transparent" />
+        <div className="mt-3 flex items-center gap-2">
+          <span className="team-card-dot inline-flex h-7 w-7 items-center justify-center rounded-full border border-border/80 bg-background/70 text-[10px] font-semibold text-primary">
+            {initials(member.name).charAt(0)}
+          </span>
+          <span className="team-card-dot inline-flex h-7 w-7 items-center justify-center rounded-full border border-border/80 bg-background/70 text-[10px] font-semibold text-secondary">
+            {initials(member.name).charAt(1)}
+          </span>
         </div>
       </div>
     </div>
-  );
-};
-
-const GridSection = ({ title, children, variant = "default" }: { title: string; children: React.ReactNode; variant?: "mentor" | "leadership" | "team" | "default" }) => {
-  return (
-    <div className={`grid-section grid-section-${variant}`}>
-      <div className="grid-section-header">
-        <h3 className="grid-section-title">{title}</h3>
-        <div className={`grid-section-divider grid-divider-${variant}`}></div>
-      </div>
-      <div className="grid-section-content">
-        {children}
-      </div>
-    </div>
-  );
-};
+  </motion.article>
+);
 
 const Team = () => {
+  const reduceMotion = useReducedMotion();
+  const leadership = [...teamData.mentors, ...teamData.leadership];
+
   return (
-    <section className="py-24 px-6 bg-gradient-to-br from-[#0E1627] via-[#1a2332] to-[#0E1627]">
-      {/* Page Header */}
-      <div className="max-w-7xl mx-auto text-center mb-20">
-        <h2 className="text-4xl md:text-5xl font-bold mb-6">
-          Meet the <span className="bg-gradient-primary bg-clip-text text-transparent">Team</span>
-        </h2>
-        <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-          Passionate minds behind Codora AI's innovation.
-        </p>
+    <section className="px-6 py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-primary">Team</p>
+          <h2 className="mt-3 text-4xl font-bold text-foreground md:text-5xl">
+            Operators, engineers, and mentors
+            <span className="block bg-gradient-hero bg-clip-text text-transparent">focused on delivery quality</span>
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            A compact team with hands-on ownership across AI, product engineering, and deployment.
+          </p>
+        </div>
+
+        <div className="mt-10">
+          <h3 className="font-display text-xl font-semibold text-foreground">Mentors + leadership</h3>
+          <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {leadership.map((member, index) => (
+              <motion.div
+                key={member.name}
+                initial={reduceMotion ? undefined : { opacity: 0, y: 22, scale: 0.985 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{
+                  duration: 0.52,
+                  ease: "easeOut",
+                  delay: reduceMotion ? 0 : index * 0.08,
+                }}
+              >
+                <MemberCard member={member} reduceMotion={Boolean(reduceMotion)} />
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
-
-      {/* GRID 1 — MENTORS (TOP SECTION) */}
-      <GridSection title="Mentors" variant="mentor">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-12 justify-items-center max-w-4xl mx-auto">
-          {teamData.mentors.map((member, idx) => (
-            <PremiumTeamCard key={`mentor-${idx}`} member={member} index={idx} variant="mentor" />
-          ))}
-        </div>
-      </GridSection>
-
-      {/* GRID 2 — LEADERSHIP (SECOND SECTION) */}
-      <GridSection title="Leadership" variant="leadership">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 justify-items-center max-w-5xl mx-auto">
-          {teamData.leadership.map((member, idx) => (
-            <PremiumTeamCard key={`leadership-${idx}`} member={member} index={idx} variant="leadership" />
-          ))}
-        </div>
-      </GridSection>
-
-      {/* GRID 3 — TEAMS (THIRD SECTION) */}
-      <GridSection title="Teams" variant="team">
-        <div className="space-y-16">
-          
-          {/* AI Team Sub-Grid */}
-          <div className="team-sub-grid">
-            <div className="team-sub-header">
-              <h4 className="team-sub-title">AI Team</h4>
-              <div className="team-sub-divider"></div>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 justify-items-center max-w-3xl mx-auto">
-              {teamData.teams.ai.map((member, idx) => (
-                <PremiumTeamCard key={`ai-${idx}`} member={member} index={idx} />
-              ))}
-            </div>
-          </div>
-
-          {/* Development Team Sub-Grid */}
-          <div className="team-sub-grid">
-            <div className="team-sub-header">
-              <h4 className="team-sub-title">Development Team</h4>
-              <div className="team-sub-divider"></div>
-            </div>
-            
-            {/* Frontend Sub-section */}
-            <div className="mb-12">
-              <div className="team-subsub-header">
-                <h5 className="team-subsub-title">Frontend</h5>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center max-w-4xl mx-auto">
-                {teamData.teams.frontend.map((member, idx) => (
-                  <PremiumTeamCard key={`frontend-${idx}`} member={member} index={idx} />
-                ))}
-              </div>
-            </div>
-
-            {/* Backend Sub-section */}
-            <div>
-              <div className="team-subsub-header">
-                <h5 className="team-subsub-title">Backend</h5>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 justify-items-center max-w-3xl mx-auto">
-                {teamData.teams.backend.map((member, idx) => (
-                  <PremiumTeamCard key={`backend-${idx}`} member={member} index={idx} />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* DevOps Team Sub-Grid */}
-          <div className="team-sub-grid">
-            <div className="team-sub-header">
-              <h4 className="team-sub-title">DevOps</h4>
-              <div className="team-sub-divider"></div>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 justify-items-center max-w-3xl mx-auto">
-              {teamData.teams.devops.map((member, idx) => (
-                <PremiumTeamCard key={`devops-${idx}`} member={member} index={idx} />
-              ))}
-            </div>
-          </div>
-
-          {/* Marketing Team Sub-Grid */}
-          <div className="team-sub-grid">
-            <div className="team-sub-header">
-              <h4 className="team-sub-title">Marketing</h4>
-              <div className="team-sub-divider"></div>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 justify-items-center max-w-3xl mx-auto">
-              {teamData.teams.marketing.map((member, idx) => (
-                <PremiumTeamCard key={`marketing-${idx}`} member={member} index={idx} />
-              ))}
-            </div>
-          </div>
-
-        </div>
-      </GridSection>
     </section>
   );
 };
